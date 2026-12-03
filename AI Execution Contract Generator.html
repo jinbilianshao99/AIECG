@@ -1207,7 +1207,6 @@
     function showDraftStatus(text, colorClass) {
       els.draftStatusText.textContent = text;
       els.draftStatus.className = 'draft-visible items-center gap-1.5 text-[11px] font-medium ' + colorClass;
-      lucide.createIcons();
     }
 
     function markDraftDirty() {
@@ -1646,38 +1645,44 @@
       return Math.ceil(cn * 1.6 + other * 0.3);
     }
 
-    function updatePreviewAndMetrics() {
-      const plain = generateContractText();
-      els.contractPreviewBox.innerHTML = highlightContract(plain);
-      els.statChars.textContent = plain.length;
-      els.statTokens.textContent = estimateTokens(plain);
+    let metricsPending = false;
+      function updatePreviewAndMetrics() {
+      if (metricsPending) return;
+      metricsPending = true;
+      requestAnimationFrame(() => {
+        metricsPending = false;
+        const plain = generateContractText();
+        els.contractPreviewBox.innerHTML = highlightContract(plain);
+        els.statChars.textContent = plain.length;
+        els.statTokens.textContent = estimateTokens(plain);
 
-      // 更新 4 项契约护栏检测指示灯
-      const hasRole = Boolean(state.roleTitle.trim());
-      const hasContext = Boolean(state.inputMaterial.trim() || state.contextEnv.trim());
-      const hasConstraint = getActiveConstraintsList().length > 0;
-      const hasFormat = Boolean(state.outputFormat);
+        // 更新 4 项契约护栏检测指示灯
+        const hasRole = Boolean(state.roleTitle.trim());
+        const hasContext = Boolean(state.inputMaterial.trim() || state.contextEnv.trim());
+        const hasConstraint = getActiveConstraintsList().length > 0;
+        const hasFormat = Boolean(state.outputFormat);
 
-      setGuardChip(els.guardRole, hasRole);
-      setGuardChip(els.guardContext, hasContext);
-      setGuardChip(els.guardConstraint, hasConstraint);
-      setGuardChip(els.guardFormat, hasFormat);
+        setGuardChip(els.guardRole, hasRole);
+        setGuardChip(els.guardContext, hasContext);
+        setGuardChip(els.guardConstraint, hasConstraint);
+        setGuardChip(els.guardFormat, hasFormat);
 
-      // 更新信噪比区间徽章
-      const instructionOnlyLen = plain.length - state.inputMaterial.trim().length;
-      if (!state.taskGoal.trim()) {
-        els.efficiencyBadge.textContent = '待补充核心任务目标';
-        els.efficiencyBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200';
-      } else if (instructionOnlyLen >= 120 && instructionOnlyLen <= 650) {
-        els.efficiencyBadge.textContent = '黄金高信噪比区间';
-        els.efficiencyBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#059669] border border-emerald-200';
-      } else if (instructionOnlyLen > 650) {
-        els.efficiencyBadge.textContent = '指令偏长·注意精简噪音';
-        els.efficiencyBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200';
-      } else {
-        els.efficiencyBadge.textContent = '精简骨架已就绪';
-        els.efficiencyBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-[#1D4ED8] border border-blue-200';
-      }
+        // 更新信噪比区间徽章
+        const instructionOnlyLen = plain.length - state.inputMaterial.trim().length;
+        if (!state.taskGoal.trim()) {
+          els.efficiencyBadge.textContent = '待补充核心任务目标';
+          els.efficiencyBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+        } else if (instructionOnlyLen >= 120 && instructionOnlyLen <= 650) {
+          els.efficiencyBadge.textContent = '黄金高信噪比区间';
+          els.efficiencyBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-[#059669] border border-emerald-200';
+        } else if (instructionOnlyLen > 650) {
+          els.efficiencyBadge.textContent = '指令偏长·注意精简噪音';
+          els.efficiencyBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+        } else {
+          els.efficiencyBadge.textContent = '精简骨架已就绪';
+          els.efficiencyBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-[#1D4ED8] border border-blue-200';
+        }
+      });
     }
 
     function setGuardChip(el, active) {
