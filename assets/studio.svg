@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 260" fill="none" stroke="#28201c" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+ <linearGradient id="skin" x2=".2" y2="1"><stop stop-color="#ff9b41"/><stop offset="1" stop-color="#ff6527"/></linearGradient>
+ <linearGradient id="metal" x2=".3" y2="1"><stop stop-color="#fffefd"/><stop offset="1" stop-color="#dad9ee"/></linearGradient>
+ <path id="star" d="M0 -16Q2 -2 13 0Q2 2 0 16Q-2 2 -13 0Q-2 -2 0 -16Z" fill="#ffca37" stroke-width="2.6"/>
+</defs>
+<ellipse cx="266" cy="225" rx="183" ry="11" fill="#ecad73" opacity=".25" stroke="none"/>
+<path d="M38 223H475M17 223h10M485 223h7" stroke-width="2.6"/>
+<path d="M45 168c-54-65 104-56 72-23-26 25-54-66 24-83M327 83c20-50 136-30 126 42" stroke-dasharray="4 7" stroke-width="1.8"/>
+<use href="#star" transform="translate(52 76) scale(.9)"/><use href="#star" transform="translate(447 150) scale(1.1)"/>
+<use href="#star" transform="translate(417 165) scale(.55)"/><use href="#star" transform="translate(178 34) scale(.62)"/>
+<!-- Floating code bubble -->
+<g transform="translate(362 23) rotate(11)">
+<path d="M0 16Q0 0 16 0h52q16 0 16 16v26q0 15-16 15H36L20 70l1-13h-5Q0 57 0 41Z" fill="#afabff"/>
+<path d="m25 21-10 8 10 8m34-16 10 8-10 8M47 15 37 43" stroke-width="4"/>
+</g>
+<!-- Paper plane -->
+<g transform="translate(76 45) rotate(-12)" stroke-width="2.6"><path d="M0 22 81 0 49 59 31 39 16 47 18 30Z" fill="white"/><path fill="#ffbc7c" d="M18 30 81 0 28 37 16 47Z"/><path d="m28 37 3 2"/></g>
+<path d="m148 106-13-3m18-9-9-11m184 13 10-9m-6 21 15-3"/>
+<!-- Tangerine -->
+<path d="M173 130C158 15 314-2 320 135" stroke-width="16"/>
+<path d="M173 130C158 15 314-2 320 135" stroke="#55505b" stroke-width="9"/>
+<path d="M160 178C145 124 171 65 241 67c62-12 101 33 101 90q21 21 17 66H179Z" fill="url(#skin)"/>
+<path d="M241 67q-20-21-42-13 5 29 42 13Z" fill="#8abb65"/>
+<path d="M241 67q4-20 14-26" stroke-width="5"/>
+<path d="M253 98q13-12 23-6" stroke="#ffca88" stroke-width="6"/>
+<rect x="148" y="123" width="32" height="55" rx="14" fill="#514b55"/>
+<g transform="translate(-2 -15)"><g fill="#281d18" stroke="none">
+<ellipse cx="199" cy="128" rx="6.5" ry="10"/><ellipse cx="254" cy="128" rx="6.5" ry="10"/>
+<ellipse cx="185" cy="144" rx="11" ry="5" fill="#f4562b"/><ellipse cx="268" cy="144" rx="11" ry="5" fill="#f4562b"/>
+</g>
+<path d="M215 139q11 18 23 0" stroke-width="4"/></g>
+<g transform="rotate(9 315 144)">
+<rect x="293" y="111" width="45" height="66" rx="21" fill="#29232a"/>
+<rect x="302" y="112" width="39" height="64" rx="19" fill="#56505b"/>
+<path d="M317 123q11-4 14 9" stroke="#9993a3"/>
+<path d="M316 144v6m6-10v14m6-10v6" stroke="#ffcf8f" stroke-width="2"/>
+</g>
+<path d="M345 176q-23-5-48 19c-18 20-2 28 16 28h28q24-1 18-22" fill="#ff802e"/>
+<path d="M316 206q-6 6-5 14m14-11-4 10"/>
+<!-- Laptop -->
+<g transform="translate(0 44) scale(1 .8)">
+<path d="M126 211 101 134q-3-10 7-10h128q10 0 13 10l24 77Z" fill="#a5a2bd"/>
+<path d="M124 213 99 135q-3-10 7-10h125q9 0 12 10l24 78Z" fill="url(#metal)"/>
+</g>
+<path d="M123 211h171q5 12-9 12H137q-10 0-14-12Z" fill="#bfbed1"/>
+<path d="M177 149q5 16 20 18-14 2-12 17-7-15-20-17 14-2 12-18Z" fill="white" stroke-width="2.4"/>
+<!-- Cup -->
+<path d="M426 192c31-10 28 25-1 22" stroke-width="9"/><path d="M426 192c31-10 28 25-1 22" stroke="#fff" stroke-width="4"/>
+<path d="M379 183h51l-4 28q-1 11-12 12h-20q-10-1-11-11Z" fill="#ffce53"/>
+<path d="M397 200q7 11 15 0M398 173q-9-8 0-17t-1-17M411 171q-6-5 0-12" stroke-width="2.4"/>
+</svg>
